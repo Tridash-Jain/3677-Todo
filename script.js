@@ -1,50 +1,62 @@
-const inputbox=document.getElementById("input")
-const addTask=document.getElementById("button")
-const list=document.getElementById("ul")
+const input = document.getElementById("todo-input");
+const addBtn = document.getElementById("add-btn");
+const list = document.getElementById("todo-list");
 
-let Todo=[]
+let todos = [];
 
-function addTodo(){
-    const task=inputbox.value
-    Todo.push(task)
+function renderTodos() {
+  list.innerHTML = ""; 
+  for (let i = 0; i < todos.length; i++) {
+    const li = document.createElement("li");
 
-    renderTodo()
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todos[i].completed || false;
+    checkbox.onclick = function () {
+      todos[i].completed = checkbox.checked;
+      renderTodos();
+    };
 
+    const span = document.createElement("span");
+    span.textContent = todos[i].text;
+    if (todos[i].completed) {
+      span.style.textDecoration = "line-through";
+      span.style.color = "gray";
+    }
+
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.onclick = function () {
+      const newText = prompt("Edit your task:", todos[i].text);
+      if (newText) {
+        todos[i].text = newText;
+        renderTodos();
+      }
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.onclick = function () {
+      todos.splice(i, 1); 
+      renderTodos();      
+    };
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(editBtn);
+    li.appendChild(delBtn);
+    list.appendChild(li);
+  }
 }
 
-function createTodo(item,index){
-    const li=document.createElement("li")
-
-    li.innerText=item
-
-    const deleteBtn=document.createElement("button")
-    deleteBtn.innerText='Delete'
-
-    li.appendChild(deleteBtn)
-
-    deleteBtn.addEventListener("click",()=>{
-        deleteList(index)
-    })
-
-
-
-
-
-    li.appendChild(deleteBtn)
-    return li;
-}
-
-function deleteList(index){
-    Todo.splice(index,1)
-
-    renderTodo()
-}
-function renderTodo(){
-    list.innerText=" "
-    todo.forEach((item,index)=>{
-        const li=createTodo(item)
-
-        list.appendChild(li)
-    })
-}
-addTask.addEventListener("click",addTodo)
+addBtn.onclick = function () {
+  const text = input.value.trim();
+  if (text !== "") {
+    todos.push({ text: text, completed: false }); 
+    input.value = "";  
+    renderTodos();      
+  } else {
+    alert("Task cannot be empty!");
+  }
+};

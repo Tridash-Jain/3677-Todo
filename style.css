@@ -1,0 +1,74 @@
+body{
+    font-family: Arial,sans-serif;
+    background-color: antiquewhite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.todo-container{
+    background-color:rgb(190, 70, 201);
+    padding: 20px;
+    border-radius: 8px;
+    width: 350px;
+}
+
+h1{
+    text-align: center;
+}
+
+.input-section{
+      display: flex;
+      margin-bottom: 15px;
+}
+
+#todo-input {
+   width: 412px;
+  padding: 8px;
+  border: 1px solid #dd5184;
+  border-radius: 4px;
+}
+
+#add-btn {
+  margin-left: 10px;
+  padding: 8px 12px;
+  background:rgb(101, 190, 101);
+  color: white;
+  border-radius: 4px;
+}
+
+#add-btn:hover {
+  background: #218838;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9f9f9;
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+button.edit, button.delete {
+  margin-left: 5px;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+button.edit {
+  background: #34c45f;
+  color: #bacb37;
+}
+
+button.delete {
+  background: #1bbacf;
+  color: #fff;
+}
